@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sia 🌸</title>
+    <style>
+        :root { --main-pink: #ffb6c1; --soft-pink: #fbc2eb; --baby-blue: #89CFF0; }
+        body { background: linear-gradient(315deg, var(--soft-pink) 0%, #a6c1ee 74%); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: 'Arial', sans-serif; transition: background 1s ease; }
+        .card { background: white; padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; width: 320px; border: 3px solid var(--main-pink); margin: 20px; animation: fadeIn 0.5s; }
+        .img-container { width: 140px; height: 140px; margin: 0 auto 20px; border-radius: 20px; overflow: hidden; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .btn { display: block; width: 100%; padding: 12px; margin: 10px 0; border-radius: 50px; border: 2.5px solid var(--main-pink); background: transparent; color: #ff85a2; font-weight: bold; cursor: pointer; transition: 0.3s; text-decoration: none; }
+        .btn:hover { background: var(--main-pink); color: white; }
+        .ticket-btn { border: 2px dashed #fff; border-radius: 15px; padding: 20px; margin: 15px 0; width: 100%; cursor: pointer; transition: transform 0.2s; display: block; text-decoration: none; }
+        #no-section, #yahoo-section, #final-section, #ticket-section, #flower-section, #reveal-section { display: none; }
+        .top-text { color: white; font-weight: bold; font-size: 18px; margin-bottom: 20px; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- 1. START -->
+    <div class="card" id="main-card">
+        <div class="img-container"><img src="https://flaticon.com"></div>
+        <h2>Do you want to open it?</h2>
+        <button class="btn" onclick="showSection('yahoo')">OF COURSE</button>
+        <button class="btn" onclick="showSection('no')">NO, THANKS</button>
+    </div>
+
+    <!-- 2. NO PAGE -->
+    <div class="card" id="no-section">
+        <div class="img-container"><img src="https://tenor.com"></div>
+        <p style="color: #ff6b81; font-weight: bold;">NOOOO, PLEASE TRY TO OPEN IT !!!</p>
+        <button class="btn" onclick="showSection('main')">GO BACK</button>
+    </div>
+
+    <!-- 3. YAHOO PAGE -->
+    <div class="card" id="yahoo-section">
+        <div class="img-container"><img src="https://dicebear.com"></div>
+        <p style="color: #ff6b81; font-weight: bold;">YAHOOOOO!!! THANK U SO MUCH !!!</p>
+        <button class="btn" onclick="showSection('final')">PROCEED</button>
+    </div>
+
+    <!-- 4. THE QUESTION -->
+    <div class="card" id="final-section">
+        <h2 style="font-style: italic;">"May I love you for a lifetime? 🌸🌷🤍"</h2>
+        <button class="btn" onclick="showSection('ticket')">YESSSS</button>
+        <button class="btn" onclick="showSection('ticket')">OF COURSE</button>
+    </div>
+
+    <!-- 5. TICKETS PAGE -->
+    <div id="ticket-section" style="text-align: center;">
+        <div class="top-text">I WON, GUYS! HE ASKED ME !! 🫶</div>
+        <div class="card">
+            <p style="color: #ff6b81; font-weight: bold;">PICK A HEART TICKET!</p>
+            <a href="https://spotify.com" target="_blank" class="ticket-btn" style="background: #f8bbd0;">
+                <span style="font-size: 30px;">💖</span><br><small style="color: #d81b60;">LABYRINTH - T.S. 🎧</small>
+            </a>
+            <div class="ticket-btn" style="background: #ffccbc;" onclick="showSection('flower')">
+                <span style="font-size: 30px;">🧡</span><br><small style="color: #e64a19;">FLOWERS FOR YOU 💐</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. FLOWER VASE PAGE -->
+    <div id="flower-section" style="text-align: center;">
+        <div class="top-text">I WON, GUYS! HE ASKED ME !! 🫶</div>
+        <div class="card" style="background: #fff0f3; border: 8px solid white;">
+            <img src="https://pinimg.com" width="220">
+            <div style="color: #ff85a2; font-size: 14px; margin: 10px 0;">flowers for you 🏹</div>
+            <div style="color: #ff85a2; font-weight: bold; cursor: pointer; text-decoration: underline;" onclick="showReveal()">click to open 🏹</div>
+            <div style="margin-top: 15px;"><img src="https://flaticon.com" width="50" style="cursor: pointer;" onclick="showReveal()"></div>
+        </div>
+    </div>
+
+    <!-- 7. THE FINAL REVEAL (BABY BLUE) -->
+    <div id="reveal-section" style="text-align: center;">
+        <div class="card" style="border-color: #add8e6; padding: 40px 25px;">
+            <div style="font-size: 50px; margin-bottom: 20px;">🌸🌷🤍</div>
+            <h2 style="color: #4682B4; line-height: 1.6; font-size: 1.2rem;">
+                "Sia, I am willing to wait, because you are the only destination I ever want to reach."
+            </h2>
+            <p style="color: #89CFF0; font-style: italic; margin-top: 20px;">(,,> ᵕ <,,)♡</p>
+        </div>
+    </div>
+
+<script>
+    function showSection(section) {
+        const sections = ['main-card', 'no-section', 'yahoo-section', 'final-section', 'ticket-section', 'flower-section', 'reveal-section'];
+        sections.forEach(s => document.getElementById(s).style.display = 'none');
+        let target = section.includes('-') ? section : section + '-section';
+        if(section === 'main') target = 'main-card';
+        document.getElementById(target).style.display = 'block';
+    }
+
+    function showReveal() {
+        showSection('reveal');
+        document.body.style.background = "#89CFF0"; // Change to Baby Blue
+    }
+</script>
+</body>
+</html>
